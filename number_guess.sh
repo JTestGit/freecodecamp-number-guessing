@@ -41,7 +41,7 @@ if [[ -z $USER_INFO ]]; then
   echo "Welcome, $USERNAME! It looks like this is your first time here."
   GUESS_GAME
 else
-  IFS='|' read USERNAME GAMES_PLAYED BEST_SCORE <<< "$USER_INFO"
+  IFS='|' read USERNAME GAMES_PLAYED BEST_SCORE <<< "$(echo $USER_INFO | xargs)"
   echo "Welcome back, $USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_SCORE guesses."
   GUESS_GAME
 fi
